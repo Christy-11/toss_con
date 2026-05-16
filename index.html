@@ -1,0 +1,1247 @@
+﻿<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>தமிழ் கட்டற்ற மென்பொருள் மாநாடு 2026</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+        crossorigin="anonymous"/>
+  <link rel="stylesheet" href="style.css">
+  <style>
+  
+
+    .speaker-card {
+      background: var(--cream-dark, #F0E8D6);
+      border: 0.5px solid var(--gold-pale, #F0E4C0);
+      border-top: 2px solid var(--gold, #B8922A);
+      padding: 24px 20px 20px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      height: 100%;
+    }
+    .speaker-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(42,31,18,0.12);
+    }
+    .speaker-avatar {
+      width: 80px; height: 80px;
+      border-radius: 0;
+      border: 1px solid var(--gold-pale, #F0E4C0);
+      object-fit: cover; object-position: top;
+      display: block; margin: 0 auto 14px;
+      filter: sepia(0.08);
+      transition: border-color 0.2s, filter 0.2s;
+    }
+    .speaker-card:hover .speaker-avatar {
+      border-color: var(--gold, #B8922A);
+      filter: sepia(0);
+    }
+    .speaker-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-weight: 400;
+      color: var(--brown-deep, #2A1F12);
+      margin-bottom: 4px;
+    }
+    .speaker-topic-tag {
+      font-size: 9px; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--gold, #B8922A);
+      margin-bottom: 10px; display: block;
+    }
+    .speaker-bio {
+      font-size: 12.5px; color: var(--brown-warm, #7A5C3A);
+      line-height: 1.7; font-weight: 300;
+    }
+
+    /* ── Org Blocks (icon + name) ── */
+    .org-block {
+      background: var(--cream-dark, #F0E8D6);
+      border: 0.5px solid var(--gold-pale, #F0E4C0);
+      border-left: 2px solid var(--gold, #B8922A);
+      padding: 20px 18px;
+      display: flex; align-items: center; gap: 14px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+    .org-block:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(42,31,18,0.10);
+      border-left-color: var(--gold-light, #D4AA50);
+      background: var(--cream, #FAF6EE);
+    }
+    .org-icon {
+      width: 42px; height: 42px;
+      background: var(--cream, #FAF6EE);
+      border: 0.5px solid var(--gold-pale, #F0E4C0);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .org-icon svg { width: 22px; height: 22px; fill: var(--gold, #B8922A); }
+    .org-block-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem; font-weight: 400;
+      color: var(--brown-deep, #2A1F12);
+      line-height: 1.3;
+    }
+    .org-block-sub {
+      font-size: 10px; letter-spacing: 0.12em;
+      color: var(--brown-warm, #7A5C3A); font-weight: 300;
+    }
+
+    /* ── Bus Route Cards ── */
+    .bus-card {
+      background: var(--cream-dark, #F0E8D6);
+      border: 0.5px solid var(--gold-pale, #F0E4C0);
+      border-top: 2px solid var(--gold, #B8922A);
+      padding: 20px 18px;
+      transition: all 0.2s ease;
+    }
+    .bus-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(42,31,18,0.10);
+    }
+    .bus-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 300;
+      color: var(--gold, #B8922A); line-height: 1;
+      margin-bottom: 6px;
+    }
+    .bus-route {
+      font-size: 13px; color: var(--brown-deep, #2A1F12);
+      font-weight: 400; margin-bottom: 4px;
+    }
+    .bus-stop {
+      font-size: 11px; color: var(--brown-warm, #7A5C3A);
+      font-weight: 300; letter-spacing: 0.05em;
+    }
+
+    /* ── FAQ Accordion ── */
+    .faq-item {
+      border: 0.5px solid var(--gold-pale, #F0E4C0);
+      border-left: 2px solid var(--gold, #B8922A);
+      margin-bottom: 8px;
+      background: var(--cream-dark, #F0E8D6);
+    }
+    .faq-btn {
+      width: 100%; text-align: left;
+      padding: 16px 20px;
+      background: transparent; border: none;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem; font-weight: 400;
+      color: var(--brown-deep, #2A1F12);
+      display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .faq-btn:hover { background: var(--cream, #FAF6EE); }
+    .faq-btn .faq-icon {
+      font-size: 18px; color: var(--gold, #B8922A);
+      transition: transform 0.25s ease; flex-shrink: 0;
+    }
+    .faq-btn[aria-expanded="true"] .faq-icon { transform: rotate(45deg); }
+    .faq-answer {
+      padding: 0 20px 16px;
+      font-size: 13.5px; color: var(--brown-warm, #7A5C3A);
+      line-height: 1.8; font-weight: 300;
+    }
+
+    /* ── Ornament divider ── */
+    .ornament-divider {
+      display: flex; align-items: center; gap: 20px;
+      padding: 0 40px; margin: 0;
+    }
+    .ornament-line {
+      flex: 1; height: 0.5px;
+      background: linear-gradient(to right, transparent, var(--gold-pale, #F0E4C0));
+    }
+    .ornament-line.right {
+      background: linear-gradient(to left, transparent, var(--gold-pale, #F0E4C0));
+    }
+    .ornament-symbol {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px; color: #B8922A;
+      letter-spacing: 0.3em; opacity: 0.6;
+    }
+
+    /* ── Section label ── */
+    .section-eyebrow {
+      font-size: 9px; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--gold, #B8922A);
+      margin-bottom: 10px; font-weight: 300;
+      display: block;
+    }
+
+    /* ── Hackathon badge ── */
+    .hack-badge {
+      display: inline-block;
+      font-size: 9px; letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border: 0.5px solid var(--gold, #B8922A);
+      color: var(--gold, #B8922A);
+      background: transparent;
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      margin-bottom: 16px;
+    }
+
+    /* ── Permit ticket styling ── */
+    .ticket-card {
+      background: var(--cream, #FAF6EE);
+      border: 0.5px solid var(--gold-pale, #F0E4C0);
+      border-top: 2px solid var(--gold, #B8922A);
+      padding: 32px 28px;
+      position: relative; overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .ticket-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(42,31,18,0.10);
+    }
+    .ticket-card::after {
+      content: '';
+      position: absolute; right: -20px; top: 50%;
+      transform: translateY(-50%);
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--cream-dark, #F0E8D6);
+      border: 0.5px solid var(--gold-pale, #F0E4C0);
+    }
+    .ticket-card::before {
+      content: '';
+      position: absolute; left: -20px; top: 50%;
+      transform: translateY(-50%);
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--cream-dark, #F0E8D6);
+      border: 0.5px solid var(--gold-pale, #F0E4C0);
+    }
+    .ticket-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem; font-weight: 300;
+      color: var(--gold, #B8922A); line-height: 1;
+    }
+    .ticket-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 400;
+      color: var(--brown-deep, #2A1F12); margin-bottom: 6px;
+    }
+    .ticket-desc {
+      font-size: 12px; color: var(--brown-warm, #7A5C3A);
+      font-weight: 300; line-height: 1.7;
+    }
+    .ticket-closed {
+      display: inline-block;
+      font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+      padding: 6px 14px;
+      border: 0.5px solid rgba(42,31,18,0.2);
+      color: var(--brown-warm, #7A5C3A); background: transparent;
+      font-family: 'Jost', sans-serif; font-weight: 300; margin-top: 16px;
+    }
+
+    /* filter tabs for agenda */
+    .agenda-filter-btn {
+      font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+      padding: 7px 18px;
+      border: 0.5px solid var(--gold-pale, #F0E4C0);
+      background: transparent;
+      color: var(--brown-warm, #7A5C3A);
+      cursor: pointer; font-family: 'Jost', sans-serif; font-weight: 300;
+      transition: all 0.2s;
+    }
+    .agenda-filter-btn.active,
+    .agenda-filter-btn:hover {
+      background: var(--brown-deep, #2A1F12);
+      color: var(--cream, #FAF6EE);
+      border-color: var(--brown-deep, #2A1F12);
+    }
+
+    /* event detail icons */
+    .event-details p svg {
+      width: 20px;
+      height: 20px;
+      fill: var(--gold, #B8922A);
+      flex-shrink: 0;
+    }
+
+    /* location address block */
+    .location-address {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 400;
+      color: var(--brown-deep, #2A1F12); margin-bottom: 4px;
+    }
+
+    /* Responsive */
+    @media (max-width: 576px) {
+      .ornament-divider { padding: 0 16px; }
+      .ticket-card::after, .ticket-card::before { display: none; }
+    }
+  </style>
+</head>
+<body class="custom-bg">
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar navbar-expand-lg navbar-bg navbar-dark p-3 fixed-top" id="mainNav" data-bs-theme="dark">
+  <div class="container align-items-center">
+    <a href="#hero" class="navbar-brand fs-5 text-light py-2 brand-logo" id="brand">TossConf26</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navitems">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-lg-end" id="navitems">
+      <ul class="navbar-nav">
+        <li class="nav-item p-1"><a href="#hero"             class="nav-link nav-animated">முகப்பு</a></li>
+        <li class="nav-item p-1"><a href="#about"            class="nav-link nav-animated">நிகழ்வைப் பற்றி</a></li>
+        <li class="nav-item p-1"><a href="#orgs"             class="nav-link nav-animated">அமைப்புகள்</a></li>
+        <li class="nav-item p-1"><a href="#agenda"           class="nav-link nav-animated">நிகழ்ச்சி நிரல்</a></li>
+        <li class="nav-item p-1"><a href="#pass"             class="nav-link nav-animated">அனுமதிச்சீட்டு</a></li>
+        <li class="nav-item p-1"><a href="#contact"          class="nav-link nav-animated">தொடர்பு</a></li>
+        <li class="nav-item p-1"><a href="#location"         class="nav-link nav-animated">இடம்</a></li>
+        <li class="nav-item p-1"><a href="#faq"              class="nav-link nav-animated">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- ===================== HERO ===================== -->
+<div class="container-fluid hero p-5" id="hero">
+  <img src="./images/hero_bg1.png" class="logo-overlay" alt="Logo">
+  <div class="hero-content fade-up">
+    <h1 class="hero-title">
+      தமிழ் கட்டற்ற<br>மென்பொருள் மாநாடு 2026
+    </h1>
+    <p class="hero-sub">
+      தொழில்நுட்பம் அனைவருக்கும் — திறந்த மென்பொருள் வளர்ச்சிக்கான மேடை
+    </p>
+    <div class="event-details mt-3">
+      <p>
+        <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+        <strong>நாள்:</strong> ஜூலை 18, 19 — 2026
+      </p>
+      <p>
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        <strong>இடம்:</strong> St. Joseph's Institute of Technology, OMR, Chennai
+      </p>
+      <p>
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm0 18a8 8 0 110-16 8 8 0 010 16zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+        <strong>நேரம்:</strong> காலை 8:30 — மாலை 5:00
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="ornament-divider"><div class="ornament-line"></div><div class="ornament-symbol">✦ &nbsp; ✦ &nbsp; ✦</div><div class="ornament-line right"></div></div>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="hero" id="about">
+  <div class="container p-5">
+    <div class="text-center mb-5 fade-up">
+      <span class="section-eyebrow">நிகழ்வு · About</span>
+      <h1 class="about-title">நிகழ்வைப் பற்றி</h1>
+      <div class="title-underline mx-auto"></div>
+    </div>
+  <div class="row align-items-center mt-4">
+  
+  <div class="col-md-7 order-1">
+    
+    <div class="quote-header mb-3" style="border: 1px solid #c4b59d; padding: 12px 20px; border-radius: 4px; background-color: #faf7f2;">
+      <h2 style="color: #543d2b; font-family: 'Noto Sans Tamil', 'Hind Madurai', -apple-system, sans-serif; font-size: 1.7rem; font-weight: 700; margin: 0; -webkit-font-smoothing: antialiased;">
+        கட்டற்ற கணித்தமிழ் உலகிற்கு ஒரு புதிய விடியல்!
+      </h2>
+    </div>
+
+    <div class="body-text-box" style="border: 1px solid #c4b59d; padding: 15px 25px; border-radius: 4px; background-color: #faf7f2;">
+      <p style="color: #000000; font-family: 'Noto Sans Tamil', 'Hind Madurai', -apple-system, sans-serif; font-size: 1.05rem; font-weight: 500; line-height: 1.7; margin: 0; text-align: justify; -webkit-font-smoothing: antialiased; letter-spacing: 0.1px;">
+        தமிழ்மொழியின் எல்லையைத் தொழில்நுட்பத்தின் உச்சிக்குக் கொண்டு செல்ல நீங்கள் தயாரா? 
+        இது வெறும் மென்பொருள் மாநாடு அல்ல; நம் மொழியின் டிஜிட்டல் எழுச்சியை உலகிற்குப் 
+        பறைசாற்றும் மாபெரும் திருவிழா! கட்டற்ற மென்பொருள்களின் துணையோடு, உலகளாவிய 
+        தொழில்நுட்பக் கல்வியை அனைவரிடமும் கொண்டு சேர்ப்பதே நமது இலக்கு. வாருங்கள்! 
+        சங்கத் தமிழை கணினியிலும் சிம்மாசனத்தில் அமர வைப்போம்!
+      </p>
+    </div>
+
+  </div>
+  
+<div class="col-md-5 text-end order-2">
+    <div class="image-container" style="border: 1px solid #c4b59d; padding: 10px; border-radius: 4px; background-color: #faf7f2; display: inline-block; margin-right: -2rem;">
+      <img src="../../images/bharathiyar-vector.jpg" alt="Mahakavi Bharathiyar" class="img-fluid" style="width: 440px; height: auto; object-fit: cover; border-radius: 2px;" />
+    </div>
+  </div>
+
+</div>
+    </div>
+  </div>
+</section>
+
+<div class="ornament-divider"><div class="ornament-line"></div><div class="ornament-symbol">✦ &nbsp; ✦ &nbsp; ✦</div><div class="ornament-line right"></div></div>
+
+<!-- ===================== ORGANISATIONS (icon blocks) ===================== -->
+<section class="container-fluid py-5" id="orgs">
+  <div class="container">
+    <div class="text-center mb-5 fade-up">
+      <span class="section-eyebrow">பங்குபெறும் · Participating</span>
+      <h3 class="about-title">அமைப்புகள்</h3>
+      <div class="title-underline mx-auto"></div>
+    </div>
+    <div class="row g-3 justify-content-center">
+
+      <!-- Org 1 -->
+      <div class="col-sm-12 col-md-6 col-lg-4 fade-up">
+        <a href="https://www.kaniyam.com/" target="_blank" class="org-block text-decoration-none d-flex">
+          <div class="org-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+          </div>
+          <div>
+            <div class="org-block-name">கணியம் அறக்கட்டளை</div>
+            <div class="org-block-sub">Kaniyam Foundation</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Org 2 -->
+      <div class="col-sm-12 col-md-6 col-lg-4 fade-up">
+        <a href="https://ilugc.in/" target="_blank" class="org-block text-decoration-none d-flex">
+          <div class="org-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 11H7v-2h8v2zm3-4H7V9h11v2z"/></svg>
+          </div>
+          <div>
+            <div class="org-block-name">இந்திய லினக்ஸ் பயனர் குழு சென்னை</div>
+            <div class="org-block-sub">ILUG Chennai</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Org 3 -->
+      <div class="col-sm-12 col-md-6 col-lg-4 fade-up">
+        <a href="https://kanchilug.wordpress.com/" target="_blank" class="org-block text-decoration-none d-flex">
+          <div class="org-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <div>
+            <div class="org-block-name">காஞ்சி லினக்ஸ் பயனர் குழு</div>
+            <div class="org-block-sub">Kanchi LUG</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Org 4 -->
+      <div class="col-sm-12 col-md-6 col-lg-4 fade-up">
+        <a href="https://fossunited.org/chennai" target="_blank" class="org-block text-decoration-none d-flex">
+          <div class="org-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+          </div>
+          <div>
+            <div class="org-block-name">சென்னை ஒருங்கிணைந்த கட்டற்ற மென்பொருள் குழு</div>
+            <div class="org-block-sub">FOSS United Chennai</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Org 5 -->
+      <div class="col-sm-12 col-md-6 col-lg-4 fade-up">
+        <a href="https://payilagam.com/" target="_blank" class="org-block text-decoration-none d-flex">
+          <div class="org-icon">
+            <svg viewBox="0 0 24 24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+          </div>
+          <div>
+            <div class="org-block-name">பயிலகம்</div>
+            <div class="org-block-sub">Payilagam</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Org 6 -->
+      <div class="col-sm-12 col-md-6 col-lg-4 fade-up">
+        <a href="https://www.chennaipy.org/" target="_blank" class="org-block text-decoration-none d-flex">
+          <div class="org-icon">
+            <svg viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+          </div>
+          <div>
+            <div class="org-block-name">சென்னை பைதான் பயனர் குழு</div>
+            <div class="org-block-sub">Chennai Python Users Group</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Org 7 -->
+      <div class="col-sm-12 col-md-6 col-lg-4 fade-up">
+        <a href="https://sflc.in/" target="_blank" class="org-block text-decoration-none d-flex">
+          <div class="org-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+          </div>
+          <div>
+            <div class="org-block-name">Software Freedom Law Center, India</div>
+            <div class="org-block-sub">SFLC India</div>
+          </div>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="ornament-divider"><div class="ornament-line"></div><div class="ornament-symbol">✦ &nbsp; ✦ &nbsp; ✦</div><div class="ornament-line right"></div></div>
+
+<!-- ===================== PROGRAM SCHEDULE ===================== -->
+<section class="container-fluid py-5" id="agenda">
+  <div class="container">
+    <div class="text-center mb-5 fade-up">
+      <span class="section-eyebrow">நிகழ்ச்சி நிரல் · Programme</span>
+      <h3 class="about-title">நிகழ்ச்சி நிரல்</h3>
+      <div class="title-underline mx-auto mb-4"></div>
+    </div>
+
+    <!-- Tab buttons: Workshops / Talks / Hackathon -->
+    <div class="row justify-content-center mb-4 fade-up">
+      <div class="col-12 text-center">
+        <nav class="nav nav-pills d-flex justify-content-center gap-2 flex-wrap">
+          <button type="button" class="nav-link active schedule-tab-btn px-4 py-2 fs-6"
+                  data-bs-toggle="tab" data-bs-target="#day1">
+            July 18 · Workshops
+          </button>
+          <button type="button" class="nav-link schedule-tab-btn px-4 py-2 fs-6"
+                  data-bs-toggle="tab" data-bs-target="#day2">
+            July 19 · Talks
+          </button>
+          <button type="button" class="nav-link schedule-tab-btn px-4 py-2 fs-6"
+                  data-bs-toggle="tab" data-bs-target="#hackathon">
+            Hackathon
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <div class="tab-content" id="scheduleTabContent">
+
+      <!-- DAY 1 — Workshops -->
+      <div class="tab-pane fade show active" id="day1">
+        <div class="d-flex gap-3 mb-3 flex-wrap flex-md-nowrap schedule-row fade-up">
+          <div class="schedule-time-col">8:30 AM – 9:30 AM</div>
+          <div class="schedule-body flex-grow-1 text-center fw-semibold text-muted">பதிவு (Registration)</div>
+        </div>
+        <div class="d-flex gap-3 mb-3 flex-wrap flex-md-nowrap schedule-row fade-up">
+          <div class="schedule-time-col">10:00 AM – 10:30 AM</div>
+          <div class="schedule-body flex-grow-1">
+            <strong>[Keynote] Why Debian? Not Just Me, But You Too!</strong>
+            <p class="mb-1 small">Debian stands out for its unmatched commitment to freedom, stability, and community.</p>
+            <span class="text-speaker">Senthil Kumaran S</span>
+          </div>
+        </div>
+        <div class="d-flex gap-3 mb-3 flex-wrap flex-md-nowrap schedule-row fade-up">
+          <div class="schedule-time-col">10:30 AM – 10:45 AM</div>
+          <div class="schedule-body flex-grow-1 text-center fw-semibold text-muted">Tea Break</div>
+        </div>
+        <div class="d-flex gap-3 mb-3 flex-wrap flex-md-nowrap schedule-row fade-up">
+          <div class="schedule-time-col">10:45 AM – 1:00 PM</div>
+          <div class="d-flex gap-3 flex-grow-1 flex-wrap">
+            <div class="schedule-body flex-fill">
+              <strong>Self Hosting</strong>
+              <p class="mb-1 small">Networking basics, HTTP server, Media Server, RSS Reader, DNS Blocking.</p>
+              <span class="text-speaker">Thanga Ayyanar, Mohamed Salman</span>
+            </div>
+            <div class="schedule-body flex-fill">
+              <strong>Nix Shells: Reproducibility &amp; Declarative Control</strong>
+              <p class="mb-1 small">Understand the power of Nix Shells for reliability and determinism.</p>
+              <span class="text-speaker">Vivekanandan KS</span>
+            </div>
+          </div>
+        </div>
+        <div class="d-flex gap-3 mb-3 flex-wrap flex-md-nowrap schedule-row fade-up">
+          <div class="schedule-time-col">1:00 PM – 1:45 PM</div>
+          <div class="schedule-body flex-grow-1 text-center fw-semibold text-muted">மதிய உணவு (Lunch)</div>
+        </div>
+        <div class="d-flex gap-3 mb-3 flex-wrap flex-md-nowrap schedule-row fade-up">
+          <div class="schedule-time-col">1:45 PM – 4:00 PM</div>
+          <div class="d-flex gap-3 flex-grow-1 flex-wrap">
+            <div class="schedule-body flex-fill">
+              <strong>Introduction to Assembly Programming – A Forgotten Art</strong>
+              <p class="mb-1 small">அசெம்ப்ளி நிரலாக்கம் அறிமுகம் — ஒரு மறந்து போன கலை.</p>
+              <span class="text-speaker">Mohan Raman</span>
+            </div>
+            <div class="schedule-body flex-fill">
+              <strong>How to Solve It with Clojure</strong>
+              <p class="mb-1 small">Live coding session — build a real-world app from scratch using Clojure.</p>
+              <span class="text-speaker">Tamizhvendan Sembiyan</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 2 — Talks -->
+      <div class="tab-pane fade" id="day2">
+        <div class="d-flex gap-3 mb-3 flex-wrap flex-md-nowrap schedule-row fade-up">
+          <div class="schedule-time-col">8:30 AM – 9:30 AM</div>
+          <div class="schedule-body flex-grow-1 text-center fw-semibold text-muted">பதிவு (Registration)</div>
+        </div>
+        <div class="d-flex gap-3 mb-3 flex-wrap flex-md-nowrap schedule-row fade-up">
+          <div class="schedule-time-col">10:00 AM – 10:30 AM</div>
+          <div class="schedule-body flex-grow-1">
+            <strong>[Keynote] Between Ethics and Exploitation: The Infinity War</strong>
+            <p class="mb-1 small">Philosophical foundations of the Free Software Movement and why software freedom matters.</p>
+            <span class="text-speaker">Vijay Kumar</span>
+          </div>
+        </div>
+        <div class="d-flex gap-3 mb-3 flex-wrap flex-md-nowrap schedule-row fade-up">
+          <div class="schedule-time-col">10:30 AM – 10:45 AM</div>
+          <div class="schedule-body flex-grow-1">
+            <strong>History of GNU/Linux in Brief</strong>
+            <p class="mb-1 small">From GNU/RMS to Linus Torvalds — the birth of Linux and open-source trends.</p>
+            <span class="text-speaker">Yagapriyan G</span>
+          </div>
+        </div>
+        <div class="d-flex gap-3 mb-3 flex-wrap flex-md-nowrap schedule-row fade-up">
+          <div class="schedule-time-col">10:45 AM – 11:00 AM</div>
+          <div class="schedule-body flex-grow-1 text-center fw-semibold text-muted">Tea Break</div>
+        </div>
+        <div class="d-flex gap-3 mb-3 flex-wrap flex-md-nowrap schedule-row fade-up">
+          <div class="schedule-time-col">11:00 AM – 11:45 AM</div>
+          <div class="d-flex gap-3 flex-grow-1 flex-wrap">
+            <div class="schedule-body flex-fill">
+              <strong>Dissecting Ente: A Deep Dive into Architecture</strong>
+              <p class="mb-1 small">Zero-knowledge architecture with live demos — privacy-first platforms.</p>
+              <span class="text-speaker">Keerthana Rajesh Kumar</span>
+            </div>
+            <div class="schedule-body flex-fill">
+              <strong>Demystifying Artificial Intelligence</strong>
+              <p class="mb-1 small">Beginner-friendly intro to AI and open source tools for Tamil contributors.</p>
+              <span class="text-speaker">Dr. U. Sabura Banu</span>
+            </div>
+          </div>
+        </div>
+        <div class="d-flex gap-3 mb-3 flex-wrap flex-md-nowrap schedule-row fade-up">
+          <div class="schedule-time-col">11:45 AM – 12:30 PM</div>
+          <div class="d-flex gap-3 flex-grow-1 flex-wrap">
+            <div class="schedule-body flex-fill">
+              <strong>Your First Steps into Open Source Data Engineering</strong>
+              <p class="mb-1 small">Hadoop, Sqoop, Apache Kafka, Airflow, and DBT for beginners.</p>
+              <span class="text-speaker">Abinaya SV</span>
+            </div>
+            <div class="schedule-body flex-fill">
+              <strong>Dissect &amp; Build Network Packets</strong>
+              <p class="mb-1 small">Build, capture, and analyse packets using Python's Scapy library.</p>
+              <span class="text-speaker">Rengaraj</span>
+            </div>
+          </div>
+        </div>
+        <div class="d-flex gap-3 mb-3 flex-wrap flex-md-nowrap schedule-row fade-up">
+          <div class="schedule-time-col">12:30 PM – 1:00 PM</div>
+          <div class="schedule-body flex-grow-1 text-center fw-semibold text-muted">Networking with Stalls</div>
+        </div>
+        <div class="d-flex gap-3 mb-3 flex-wrap flex-md-nowrap schedule-row fade-up">
+          <div class="schedule-time-col">1:00 PM – 2:00 PM</div>
+          <div class="schedule-body flex-grow-1 text-center fw-semibold text-muted">மதிய உணவு — Veg / Non-Veg</div>
+        </div>
+        <div class="d-flex gap-3 mb-3 flex-wrap flex-md-nowrap schedule-row fade-up">
+          <div class="schedule-time-col">2:00 PM – 2:45 PM</div>
+          <div class="d-flex gap-3 flex-grow-1 flex-wrap">
+            <div class="schedule-body flex-fill">
+              <strong>Make Your Idea from 0 to 1 with Open Source</strong>
+              <p class="mb-1 small">Real-life "kutti" story: from ideation to execution.</p>
+              <span class="text-speaker">Dhanush Kandhan</span>
+            </div>
+            <div class="schedule-body flex-fill">
+              <strong>A Day in the Open Source World</strong>
+              <p class="mb-1 small">Journey through fuzzy search in JS to phonetic Tamil search via dictpress.</p>
+              <span class="text-speaker">Bowrna Prabhakaran</span>
+            </div>
+          </div>
+        </div>
+        <div class="d-flex gap-3 mb-3 flex-wrap flex-md-nowrap schedule-row fade-up">
+          <div class="schedule-time-col">2:45 PM – 3:30 PM</div>
+          <div class="d-flex gap-3 flex-grow-1 flex-wrap">
+            <div class="schedule-body flex-fill">
+              <strong>Get Parallel'ized, Not Paralyzed: Intro to HPC</strong>
+              <p class="mb-1 small">OpenMP, MPI, and PyOMP — parallel programming for Python speed.</p>
+              <span class="text-speaker">Palaniappan Nallalagappan</span>
+            </div>
+            <div class="schedule-body flex-fill">
+              <strong>Speed It Up! Efficient Indexes in MongoDB</strong>
+              <p class="mb-1 small">Index types, query performance impact, and best practices.</p>
+              <span class="text-speaker">Naveen Kumar</span>
+            </div>
+          </div>
+        </div>
+        <div class="d-flex gap-3 mb-3 flex-wrap flex-md-nowrap schedule-row fade-up">
+          <div class="schedule-time-col">3:30 PM – 4:15 PM</div>
+          <div class="d-flex gap-3 flex-grow-1 flex-wrap">
+            <div class="schedule-body flex-fill">
+              <strong>From Bare Metal to Containers</strong>
+              <p class="mb-1 small">How Docker changed app hosting — from bare metal to containers.</p>
+              <span class="text-speaker">Udhayaprakasha</span>
+            </div>
+            <div class="schedule-body flex-fill">
+              <strong>Building Web with Batteries Included</strong>
+              <p class="mb-1 small">Full-stack apps with Frappe — doctypes, Jinja, Vue, and walkthroughs.</p>
+              <span class="text-speaker">Hari</span>
+            </div>
+          </div>
+        </div>
+        <div class="d-flex gap-3 mb-3 flex-wrap flex-md-nowrap schedule-row fade-up">
+          <div class="schedule-time-col">4:15 PM – 4:45 PM</div>
+          <div class="schedule-body flex-grow-1">
+            <strong>What Does 'Open' Really Mean in Open Source AI?</strong>
+            <p class="mb-1 small">Does "open" mean code, models, and data — or just the label?</p>
+            <span class="text-speaker">Achanandhi M</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- HACKATHON TAB -->
+      <div class="tab-pane fade" id="hackathon">
+        <div class="text-center py-5 fade-up">
+          <div class="hack-badge">Hackathon · Coming Soon</div>
+          <h4 style="font-family:'Cormorant Garamond',serif;font-weight:400;color:var(--brown-deep,#2A1F12);font-size:1.8rem;">
+            Hackathon Details
+          </h4>
+          <p style="color:var(--brown-warm,#7A5C3A);font-size:13px;max-width:480px;margin:16px auto;line-height:1.8;">
+            [Placeholder] Hackathon schedule, themes, prizes, team registration details, and judging criteria will be announced soon. Check back closer to the event date.
+          </p>
+          <div class="row g-3 justify-content-center mt-4" style="max-width:600px;margin:0 auto;">
+            <div class="col-6 col-md-3">
+              <div class="bus-card text-center">
+                <div class="bus-number">TBD</div>
+                <div class="bus-route">Theme</div>
+                <div class="bus-stop">[Placeholder]</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="bus-card text-center">
+                <div class="bus-number">24h</div>
+                <div class="bus-route">Duration</div>
+                <div class="bus-stop">[Placeholder]</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="bus-card text-center">
+                <div class="bus-number">TBD</div>
+                <div class="bus-route">Prize Pool</div>
+                <div class="bus-stop">[Placeholder]</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="bus-card text-center">
+                <div class="bus-number">4</div>
+                <div class="bus-route">Team Size</div>
+                <div class="bus-stop">Max members</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="ornament-divider"><div class="ornament-line"></div><div class="ornament-symbol">✦ &nbsp; ✦ &nbsp; ✦</div><div class="ornament-line right"></div></div>
+
+
+<!-- ===================== SPEAKERS ===================== -->
+<section class="container-fluid py-5" id="speakers" style="background:var(--cream-dark,#F0E8D6)">
+  <div class="container">
+    <div class="text-center mb-2 fade-up">
+      <span class="section-eyebrow">பேச்சாளர்கள் · Speakers</span>
+      <h3 class="about-title">Speakers</h3>
+      <div class="title-underline mx-auto mb-4"></div>
+    </div>
+
+    <!-- Filter buttons -->
+    <div class="d-flex justify-content-center flex-wrap gap-2 mb-5 fade-up">
+      <button class="agenda-filter-btn active" data-filter="all">All</button>
+      <button class="agenda-filter-btn" data-filter="talks">Talks</button>
+      <button class="agenda-filter-btn" data-filter="workshop">Workshops</button>
+      <button class="agenda-filter-btn" data-filter="keynote">Keynotes</button>
+    </div>
+
+    <div class="row g-3" id="speakerGrid">
+
+      <!-- Speaker Card -->
+      <div class="col-sm-6 col-md-4 col-lg-3 fade-up" data-type="keynote">
+        <div class="speaker-card">
+          <img src="./images/speakers/placeholder.jpg" alt="Senthil Kumaran S" class="speaker-avatar"
+               onerror="this.style.background='#E6D9C0';this.style.display='block'">
+          <div class="text-center">
+            <span class="speaker-topic-tag">Keynote · Debian</span>
+            <div class="speaker-name">Senthil Kumaran S</div>
+            <div class="speaker-bio">Why Debian? Not Just Me, But You Too! — Debian's commitment to freedom, stability, and community.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-md-4 col-lg-3 fade-up" data-type="keynote">
+        <div class="speaker-card">
+          <img src="./images/speakers/placeholder.jpg" alt="Vijay Kumar" class="speaker-avatar"
+               onerror="this.style.background='#E6D9C0';this.style.display='block'">
+          <div class="text-center">
+            <span class="speaker-topic-tag">Keynote · Ethics</span>
+            <div class="speaker-name">Vijay Kumar</div>
+            <div class="speaker-bio">Between Ethics and Exploitation: The Infinity War — Philosophical foundations of the Free Software Movement.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-md-4 col-lg-3 fade-up" data-type="workshop">
+        <div class="speaker-card">
+          <img src="./images/speakers/placeholder.jpg" alt="Thanga Ayyanar" class="speaker-avatar"
+               onerror="this.style.background='#E6D9C0';this.style.display='block'">
+          <div class="text-center">
+            <span class="speaker-topic-tag">Workshop · Self Hosting</span>
+            <div class="speaker-name">Thanga Ayyanar</div>
+            <div class="speaker-bio">Self Hosting — Networking basics, HTTP server, Media Server, RSS Reader, DNS Blocking.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-md-4 col-lg-3 fade-up" data-type="workshop">
+        <div class="speaker-card">
+          <img src="./images/speakers/placeholder.jpg" alt="Vivekanandan KS" class="speaker-avatar"
+               onerror="this.style.background='#E6D9C0';this.style.display='block'">
+          <div class="text-center">
+            <span class="speaker-topic-tag">Workshop · Nix</span>
+            <div class="speaker-name">Vivekanandan KS</div>
+            <div class="speaker-bio">Nix Shells: Reproducibility &amp; Declarative Control — power of Nix Shells for reliability and determinism.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-md-4 col-lg-3 fade-up" data-type="workshop">
+        <div class="speaker-card">
+          <img src="./images/speakers/placeholder.jpg" alt="Mohan Raman" class="speaker-avatar"
+               onerror="this.style.background='#E6D9C0';this.style.display='block'">
+          <div class="text-center">
+            <span class="speaker-topic-tag">Workshop · Assembly</span>
+            <div class="speaker-name">Mohan Raman</div>
+            <div class="speaker-bio">Introduction to Assembly Programming – A Forgotten Art — அசெம்ப்ளி நிரலாக்கம் அறிமுகம்.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-md-4 col-lg-3 fade-up" data-type="talks">
+        <div class="speaker-card">
+          <img src="./images/speakers/placeholder.jpg" alt="Keerthana Rajesh Kumar" class="speaker-avatar"
+               onerror="this.style.background='#E6D9C0';this.style.display='block'">
+          <div class="text-center">
+            <span class="speaker-topic-tag">Talk · Architecture</span>
+            <div class="speaker-name">Keerthana Rajesh Kumar</div>
+            <div class="speaker-bio">Dissecting Ente: Zero-knowledge architecture with live demos — privacy-first platforms.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-md-4 col-lg-3 fade-up" data-type="talks">
+        <div class="speaker-card">
+          <img src="./images/speakers/placeholder.jpg" alt="Dr. U. Sabura Banu" class="speaker-avatar"
+               onerror="this.style.background='#E6D9C0';this.style.display='block'">
+          <div class="text-center">
+            <span class="speaker-topic-tag">Talk · AI</span>
+            <div class="speaker-name">Dr. U. Sabura Banu</div>
+            <div class="speaker-bio">Demystifying Artificial Intelligence — Beginner-friendly intro to AI and open source tools for Tamil contributors.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-md-4 col-lg-3 fade-up" data-type="talks">
+        <div class="speaker-card">
+          <img src="./images/speakers/placeholder.jpg" alt="Achanandhi M" class="speaker-avatar"
+               onerror="this.style.background='#E6D9C0';this.style.display='block'">
+          <div class="text-center">
+            <span class="speaker-topic-tag">Talk · Open Source AI</span>
+            <div class="speaker-name">Achanandhi M</div>
+            <div class="speaker-bio">What Does 'Open' Really Mean in Open Source AI? — Does "open" mean code, models, and data — or just the label?</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="ornament-divider"><div class="ornament-line"></div><div class="ornament-symbol">✦ &nbsp; ✦ &nbsp; ✦</div><div class="ornament-line right"></div></div>
+
+<!-- ===================== PERMIT / TICKET ===================== -->
+<section class="container-fluid py-5" id="pass">
+  <div class="container">
+    <div class="text-center mb-5 fade-up">
+      <span class="section-eyebrow">அனுமதி · Passes</span>
+      <h3 class="about-title">அனுமதிச்சீட்டு</h3>
+      <div class="title-underline mx-auto"></div>
+    </div>
+    <div class="row justify-content-center g-4">
+
+      <div class="col-sm-12 col-md-5 fade-up">
+        <div class="ticket-card">
+          <span class="section-eyebrow">பொதுமக்கள் · General Public</span>
+          <div class="ticket-title">🧑 Public Pass</div>
+          <div class="ticket-price">₹200</div>
+          <div class="ticket-desc mt-3">நுழைவு, கலந்துகொள்ளல் மற்றும் கான்ஃபரன்ஸ் கிட்<br>
+            Entry + Participation + Conference Kit</div>
+          <div><span class="ticket-closed">Registration Closed</span></div>
+        </div>
+      </div>
+
+      <div class="col-sm-12 col-md-5 fade-up">
+        <div class="ticket-card">
+          <span class="section-eyebrow">மாணவர்கள் · Students</span>
+          <div class="ticket-title">🎓 SJIT Student Pass</div>
+          <div class="ticket-price">₹100</div>
+          <div class="ticket-desc mt-3">செயின்ட் ஜோசப் மாணவர்களுக்கு மட்டும்<br>
+            Exclusively for St. Joseph's students</div>
+          <div><span class="ticket-closed">Registration Closed</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="ornament-divider"><div class="ornament-line"></div><div class="ornament-symbol">✦ &nbsp; ✦ &nbsp; ✦</div><div class="ornament-line right"></div></div>
+
+<!-- ===================== VOLUNTEERS ===================== -->
+<section class="container-fluid py-5" id="volunteers-section" style="background:var(--cream-dark,#F0E8D6)">
+  <div class="container text-center">
+    <span class="section-eyebrow">தன்னார்வலர்கள் · Volunteers</span>
+    <h3 class="about-title fade-up">தன்னார்வலர்கள்</h3>
+    <div class="title-underline mx-auto mb-4 fade-up"></div>
+    <p class="text-muted mb-5 fade-up">நிகழ்வுகளின் வெற்றிக்கு பின்னால் நிற்கும் அர்ப்பணிக்கப்பட்டவர்களை சந்தியுங்கள்.</p>
+    <div class="d-flex flex-wrap justify-content-center gap-4">
+      <div class="text-center vol-item fade-up" style="width:120px">
+        <a href="https://goinggnu.wordpress.com" target="_blank" class="text-decoration-none">
+          <img src="./images/volunteers/shrini.jpeg" class="rounded-circle vol-avatar mb-2" alt="Shrinivasan T">
+          <div class="small fw-semibold vol-name">Shrinivasan T<br><small class="text-muted">சீனிவாசன்</small></div>
+        </a>
+      </div>
+      <div class="text-center vol-item fade-up" style="width:120px">
+        <a href="https://mohan43u.space/" target="_blank" class="text-decoration-none">
+          <img src="./images/volunteers/mohan.jpg" class="rounded-circle vol-avatar mb-2" alt="Mohan Raman">
+          <div class="small fw-semibold vol-name">Mohan Raman<br><small class="text-muted">மோகன் ராமன்</small></div>
+        </a>
+      </div>
+      <div class="text-center vol-item fade-up" style="width:120px">
+        <a href="https://parottasalna.com" target="_blank" class="text-decoration-none">
+          <img src="./images/volunteers/syedjafer.jpg" class="rounded-circle vol-avatar mb-2" style="object-position:top" alt="Syed Jafer K">
+          <div class="small fw-semibold vol-name">Syed Jafer K<br><small class="text-muted">சையது ஜாபர்</small></div>
+        </a>
+      </div>
+      <div class="text-center vol-item fade-up" style="width:120px">
+        <a href="https://linkedin.com/in/thangaayyanar" target="_blank" class="text-decoration-none">
+          <img src="./images/volunteers/thanga_ayyanar.jpeg" class="rounded-circle vol-avatar mb-2" alt="Thanga Ayyanar">
+          <div class="small fw-semibold vol-name">Thanga Ayyanar<br><small class="text-muted">தங்க அய்யனார்</small></div>
+        </a>
+      </div>
+      <div class="text-center vol-item fade-up" style="width:120px">
+        <a href="https://www.linkedin.com/in/mohamed-salman-ar/" target="_blank" class="text-decoration-none">
+          <img src="./images/volunteers/salman.jpg" class="rounded-circle vol-avatar mb-2" alt="Mohamed Salman">
+          <div class="small fw-semibold vol-name">Mohamed Salman<br><small class="text-muted">சல்மான்</small></div>
+        </a>
+      </div>
+      <div class="text-center vol-item fade-up" style="width:120px">
+        <a href="https://www.linkedin.com/in/gokila-harini-s-4bba4630b" target="_blank" class="text-decoration-none">
+          <img src="./images/volunteers/gokila.png" class="rounded-circle vol-avatar mb-2" alt="Gokila Harini S">
+          <div class="small fw-semibold vol-name">Gokila Harini S<br><small class="text-muted">கோகிலா ஹரிணி</small></div>
+        </a>
+      </div>
+      <div class="text-center vol-item fade-up" style="width:120px">
+        <a href="https://www.linkedin.com/in/allair-joshua-89a9b2265/" target="_blank" class="text-decoration-none">
+          <img src="./images/volunteers/joshua.png" class="rounded-circle vol-avatar mb-2" alt="Allair Joshua">
+          <div class="small fw-semibold vol-name">Allair Joshua<br><small class="text-muted">ஜோசுவா</small></div>
+        </a>
+      </div>
+      <div class="text-center vol-item fade-up" style="width:120px">
+        <a href="https://www.linkedin.com/in/hariharanu/" target="_blank" class="text-decoration-none">
+          <img src="./images/volunteers/hari.jpg" class="rounded-circle vol-avatar mb-2" alt="Hariharan Umapathi">
+          <div class="small fw-semibold vol-name">Hariharan U<br><small class="text-muted">ஹரிஹரன்</small></div>
+        </a>
+      </div>
+      <div class="text-center vol-item fade-up" style="width:120px">
+        <a href="https://github.com/kalaiarasan23" target="_blank" class="text-decoration-none">
+          <img src="./images/volunteers/kalai.jpg" class="rounded-circle vol-avatar mb-2" alt="Kalaiarasan">
+          <div class="small fw-semibold vol-name">Kalaiarasan<br><small class="text-muted">கலையரசன்</small></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ornament-divider"><div class="ornament-line"></div><div class="ornament-symbol">✦ &nbsp; ✦ &nbsp; ✦</div><div class="ornament-line right"></div></div>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="container-fluid py-5" id="contact">
+  <div class="container text-center">
+    <span class="section-eyebrow">தொடர்பு · Contact</span>
+    <h3 class="about-title fade-up">நிகழ்வு ஒருங்கிணைப்பாளர்கள்</h3>
+    <div class="title-underline mx-auto mb-5 fade-up"></div>
+    <div class="row justify-content-center g-4">
+      <div class="col-sm-12 col-md-4 fade-up">
+        <div class="card leftside-border shadow p-4 text-center contact-card">
+          <img src="./images/volunteers/syedjafer.jpg" class="rounded-circle mx-auto mb-3 contact-avatar" style="object-position:top" alt="Syed Jafer K">
+          <h5 class="fw-semibold mb-0">Syed Jafer K</h5>
+          <p class="text-muted small mb-2">சையது ஜாபர்</p>
+          <p class="small mb-1">📞 9176409201</p>
+          <a href="mailto:contact.syedjafer@gmail.com" class="small contact-link">contact.syedjafer@gmail.com</a>
+        </div>
+      </div>
+      <div class="col-sm-12 col-md-4 fade-up">
+        <div class="card leftside-border shadow p-4 text-center contact-card">
+          <img src="./images/volunteers/thanga_ayyanar.jpeg" class="rounded-circle mx-auto mb-3 contact-avatar" alt="Thanga Ayyanar">
+          <h5 class="fw-semibold mb-0">Thanga Ayyanar</h5>
+          <p class="text-muted small mb-2">தங்க அய்யனார்</p>
+          <p class="small mb-1">📞 9597729724</p>
+          <a href="mailto:gldayan8@gmail.com" class="small contact-link">gldayan8@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ornament-divider"><div class="ornament-line"></div><div class="ornament-symbol">✦ &nbsp; ✦ &nbsp; ✦</div><div class="ornament-line right"></div></div>
+
+<!-- ===================== LOCATION + BUS ROUTES ===================== -->
+<section class="container-fluid py-5" id="location">
+  <div class="container">
+    <div class="text-center mb-5 fade-up">
+      <span class="section-eyebrow">இடம் · Venue</span>
+      <h3 class="about-title">இடம் &amp; வழிகள்</h3>
+      <div class="title-underline mx-auto"></div>
+    </div>
+
+    <div class="row g-4">
+      
+      <!-- Map -->
+      <div class="col-lg-7 fade-up">
+        <p class="location-address">செயிண்ட் ஜோசப் தொழில்நுட்ப நிறுவனம்</p>
+        <p class="text-muted mb-4" style="font-size:13px;">Old Mahabalipuram Road, Semmancheri, Chennai – 600119</p>
+        <div class="map-frame">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d156811.08436032807!2d80.1488643!3d12.9777684!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525bbb618d3ea9%3A0x90b3767be093efaa!2sSt.Joseph%27s%20Institute%20of%20Technology!5e1!3m2!1sen!2sin!4v1743856603218!5m2!1sen!2sin"
+            width="100%" height="360" style="border:0;display:block" allowfullscreen loading="lazy">
+          </iframe>
+        </div>
+      </div>
+
+      <!-- Bus Routes -->
+      <div class="col-lg-5 fade-up">
+        <span class="section-eyebrow">பேருந்து வழிகள் · Bus Routes</span>
+        <h5 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;margin-bottom:20px;color:var(--brown-deep,#2A1F12);">
+          How to Reach
+        </h5>
+        <div class="d-flex flex-column gap-3">
+
+          <div class="bus-card">
+            <div class="bus-number">19C</div>
+            <div class="bus-route">Broadway → Sholinganallur → SJIT</div>
+            <div class="bus-stop">Alight at: Sholinganallur signal (10 min walk)</div>
+          </div>
+
+          <div class="bus-card">
+            <div class="bus-number">M70</div>
+            <div class="bus-route">Koyambedu → OMR → SJIT</div>
+            <div class="bus-stop">Alight at: Perungudi toll gate</div>
+          </div>
+
+          <div class="bus-card">
+            <div class="bus-number">570</div>
+            <div class="bus-route">Central → Thiruvanmiyur → OMR</div>
+            <div class="bus-stop">Alight at: Semmancheri bus stop</div>
+          </div>
+
+          <div class="bus-card" style="border-top-color:var(--brown-warm,#7A5C3A)">
+            <div class="bus-number" style="color:var(--brown-warm,#7A5C3A)">MTC</div>
+            <div class="bus-route">[Placeholder] Additional routes TBD</div>
+            <div class="bus-stop">More routes will be added closer to the event</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ornament-divider"><div class="ornament-line"></div><div class="ornament-symbol">✦ &nbsp; ✦ &nbsp; ✦</div><div class="ornament-line right"></div></div>
+
+<!-- ===================== FAQ ===================== -->
+<section class="container-fluid py-5" id="faq" style="background:var(--cream-dark,#F0E8D6)">
+  <div class="container">
+    <div class="text-center mb-5 fade-up">
+      <span class="section-eyebrow">கேள்விகள் · FAQ</span>
+      <h3 class="about-title">அடிக்கடி கேட்கப்படும் கேள்விகள்</h3>
+      <div class="title-underline mx-auto"></div>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+
+        <div class="faq-item fade-up">
+          <button class="faq-btn" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true">
+            யார் இந்த மாநாட்டில் பங்கேற்கலாம்? (Who can attend?)
+            <span class="faq-icon">+</span>
+          </button>
+          <div id="faq1" class="collapse show">
+            <div class="faq-answer">
+              யாரும் வரலாம்! This conference is open to everyone — students, professionals, developers, and anyone interested in free and open-source software. Basic tech knowledge is helpful but not required for many sessions.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item fade-up">
+          <button class="faq-btn" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false">
+            பதிவு செய்வது எப்படி? (How do I register?)
+            <span class="faq-icon">+</span>
+          </button>
+          <div id="faq2" class="collapse">
+            <div class="faq-answer">
+              Registration is currently closed. When open, you can register via the Permit/Ticket section above. SJIT students register separately at a reduced fee of ₹100.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item fade-up">
+          <button class="faq-btn" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false">
+            நிகழ்வு எங்கே நடைபெறும்? (Where is the venue?)
+            <span class="faq-icon">+</span>
+          </button>
+          <div id="faq3" class="collapse">
+            <div class="faq-answer">
+              St. Joseph's Institute of Technology, Old Mahabalipuram Road (OMR), Semmancheri, Chennai – 600119. See the Location section above for the map and bus routes.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item fade-up">
+          <button class="faq-btn" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false">
+            உணவு வழங்கப்படுமா? (Is food provided?)
+            <span class="faq-icon">+</span>
+          </button>
+          <div id="faq4" class="collapse">
+            <div class="faq-answer">
+              Yes! Lunch will be provided on both days (Veg and Non-Veg options on July 19). Tea breaks are also included. The conference kit for registered attendees includes additional details.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item fade-up">
+          <button class="faq-btn" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false">
+            Workshop-க்கு laptop தேவையா? (Do I need a laptop for workshops?)
+            <span class="faq-icon">+</span>
+          </button>
+          <div id="faq5" class="collapse">
+            <div class="faq-answer">
+              It is highly recommended to bring a laptop for the workshop sessions on July 18, especially for Self Hosting, Nix Shells, Assembly Programming, and Clojure workshops. Specific setup instructions will be shared with registered participants beforehand.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item fade-up">
+          <button class="faq-btn" data-bs-toggle="collapse" data-bs-target="#faq6" aria-expanded="false">
+            Hackathon-இல் எப்படி கலந்துகொள்வது? (How to join the hackathon?)
+            <span class="faq-icon">+</span>
+          </button>
+          <div id="faq6" class="collapse">
+            <div class="faq-answer">
+              [Placeholder] Hackathon registration and details will be announced separately. Teams of up to 4 members can participate. Stay tuned on our social media for updates.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item fade-up">
+          <button class="faq-btn" data-bs-toggle="collapse" data-bs-target="#faq7" aria-expanded="false">
+            சான்றிதழ் வழங்கப்படுமா? (Will certificates be issued?)
+            <span class="faq-icon">+</span>
+          </button>
+          <div id="faq7" class="collapse">
+            <div class="faq-answer">
+              [Placeholder] Certificate details will be confirmed closer to the event. Workshop participants may receive separate participation certificates. Please contact the coordinators for more information.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item fade-up">
+          <button class="faq-btn" data-bs-toggle="collapse" data-bs-target="#faq8" aria-expanded="false">
+            ஆன்லைன் வடிவத்தில் கலந்துகொள்ள முடியுமா? (Can I attend online?)
+            <span class="faq-icon">+</span>
+          </button>
+          <div id="faq8" class="collapse">
+            <div class="faq-answer">
+              [Placeholder] The event is primarily in-person at SJIT. Online streaming or hybrid participation details, if available, will be announced on our official channels.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item fade-up">
+          <button class="faq-btn" data-bs-toggle="collapse" data-bs-target="#faq9" aria-expanded="false">
+            தமிழில் பேசப்படுமா? (Will sessions be in Tamil?)
+            <span class="faq-icon">+</span>
+          </button>
+          <div id="faq9" class="collapse">
+            <div class="faq-answer">
+              Yes! Many sessions will be conducted in Tamil or be Tamil-friendly. This conference celebrates Tamil language in technology. Some technical sessions may use English for code and terminology, but presenters will explain in Tamil.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <p class="mb-2" style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;letter-spacing:0.1em;">♡ நன்றி ♡</p>
+  <p class="mb-2" style="font-size:12px;">இணைய பக்கத்தின் மூல நிரல்
+    <a href="https://github.com/tossconf2025/tossconf2025.github.io" target="_blank">இங்கே</a>
+    பகிரப்பட்டுள்ளன.
+  </p>
+  <p class="small footer-copy">© 2026 தமிழ் கட்டற்ற மென்பொருள் மாநாடு. All rights reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.10 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('nav-scrolled', window.scrollY > 60);
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+
+  document.querySelectorAll('.faq-btn').forEach(btn => {
+    const target = document.querySelector(btn.dataset.bsTarget);
+    if (target) {
+      target.addEventListener('show.bs.collapse', () => btn.setAttribute('aria-expanded', 'true'));
+      target.addEventListener('hide.bs.collapse', () => btn.setAttribute('aria-expanded', 'false'));
+    }
+  });
+
+  /* ── Speaker filter ── */
+  document.querySelectorAll('.agenda-filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.agenda-filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('#speakerGrid [data-type]').forEach(card => {
+        const show = filter === 'all' || card.dataset.type === filter;
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  });
+</script>
+</body>
+</html>
